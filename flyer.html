@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hoy Rooms · Printable flyer</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="images/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/flyer.css">
+</head>
+<body>
+  <div class="toolbar">
+    <p>A4 flyer · English and Somali. Print it, or save it as a PDF from the print window.</p>
+    <button type="button" id="print">Print / Save as PDF</button>
+  </div>
+
+  <main class="sheet">
+    <header class="head">
+      <img src="images/logo-mark.svg" alt="" width="64" height="64">
+      <div>
+        <p class="brand">Hoy Rooms</p>
+        <p class="place">Jigjiga · Ethiopia</p>
+      </div>
+    </header>
+
+    <h1>
+      <span>Furnished rooms for rent</span>
+      <span class="so">Qolal qalabaysan oo kiro ah</span>
+    </h1>
+
+    <div class="photo">
+      <img src="images/rooms/single-1-lg.webp" alt="Furnished bedroom at Hoy Rooms">
+    </div>
+
+    <ul class="perks">
+      <li><b>Own door</b><span>Albaab gaar ah</span></li>
+      <li><b>Hot water</b><span>Biyo kulul</span></li>
+      <li><b>Water &amp; electricity included</b><span>Biyo iyo koronto way ku jiraan</span></li>
+      <li><b>Parking</b><span>Meel baabuur la dhigto</span></li>
+      <li><b>Safe area</b><span>Xaafad ammaan ah</span></li>
+      <li><b>Furnished, with fridge</b><span>Qalabaysan, talaajad leh</span></li>
+    </ul>
+
+    <section class="bottom">
+      <table class="prices" id="prices">
+        <caption>Monthly rent · <span class="so">Kirada bishii</span></caption>
+        <tbody><!-- filled by js/flyer.js --></tbody>
+        <tfoot>
+          <tr><th>Deposit · <span class="so">Dhigaal</span></th><td id="deposit">10,000 birr</td></tr>
+        </tfoot>
+      </table>
+
+      <div class="contact">
+        <div class="qr" id="qr" aria-label="QR code that opens a WhatsApp chat"></div>
+        <p class="scan">Scan to message us on WhatsApp<br><span class="so">Koodhkan iskaan garee si aad noogu soo qorto WhatsApp</span></p>
+        <p class="phone" id="phone">0966 869 416</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/flyer.js"></script>
+</body>
+</html>

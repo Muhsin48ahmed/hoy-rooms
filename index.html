@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hoy Rooms · Furnished rooms for rent in Jigjiga</title>
+  <meta name="description" content="Private, furnished rooms for rent in Jigjiga. One room from $150/month, two-bedroom $260, three-bedroom $360. Message on WhatsApp.">
+  <!-- Link preview (WhatsApp, Facebook, Telegram). After going live, change both image URLs to the
+       full address, e.g. https://hoyrooms.com/images/og-preview.jpg — WhatsApp ignores relative paths. -->
+  <meta property="og:site_name" content="Hoy Rooms">
+  <meta property="og:title" content="Hoy Rooms · Furnished rooms for rent in Jigjiga">
+  <meta property="og:description" content="One room $150 · Two-bedroom $260 · Three-bedroom $360 per month. Own doors, hot water, water and electricity included.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hoy Rooms: furnished rooms for rent in Jigjiga, from $150 a month">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="images/og-preview.jpg">
+  <meta name="theme-color" content="#1f3d3a">
+  <link rel="icon" href="images/logo-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <!-- 3D viewer libraries, only downloaded when someone opens "View in 3D" -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <!-- Icon set (used via <use href="#i-...">) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 15h18M3 18v2M21 18v2M6 9V6h5v3M13 9V6h5v3"/></symbol>
+      <symbol id="i-bath" viewBox="0 0 24 24"><path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-2ZM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/></symbol>
+      <symbol id="i-bed-bath" viewBox="0 0 24 24"><path d="M2 18v-6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v6M2 15h12M2 18v2M14 18v2M4 10V7h4v3M17 9c0 2 2 3 2 5a2 2 0 0 1-4 0c0-2 2-3 2-5Z"/></symbol>
+      <symbol id="i-sofa" viewBox="0 0 24 24"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v4H3v-4ZM5 17v2M19 17v2"/></symbol>
+      <symbol id="i-tv" viewBox="0 0 24 24"><path d="M3 7h18v11H3zM8 21h8M9 3l3 4 3-4"/></symbol>
+      <symbol id="i-wardrobe" viewBox="0 0 24 24"><path d="M5 3h14v17H5zM12 3v17M10 11v2M14 11v2M6 20v1M18 20v1"/></symbol>
+      <symbol id="i-cabinet" viewBox="0 0 24 24"><path d="M4 6h16v13H4zM4 12.5h16M10 9h4M10 15.5h4M5 19v2M19 19v2"/></symbol>
+      <symbol id="i-mirror" viewBox="0 0 24 24"><path d="M12 3c3.3 0 6 3 6 7.5S15.3 18 12 18s-6-3-6-7.5S8.7 3 12 3ZM12 18v3M8 21h8M10 7l-2 3"/></symbol>
+      <symbol id="i-walk" viewBox="0 0 24 24"><path d="M13 4.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM9 22l2.5-7 2.5 2.5V22M8 11l2-4h4l2 4.5 2.5 1M10 7l-1.5 5.5L11.5 15"/></symbol>
+      <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11Z"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7M6 9.5V20h12V9.5M10 20v-5h4v5"/></symbol>
+      <symbol id="i-cash" viewBox="0 0 24 24"><path d="M3 7h18v10H3zM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM6 10v4M18 10v4"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><path d="M8.5 15.5a4 4 0 1 1 3.2-6.4L21 9v3h-2v2h-2v-2h-4.3A4 4 0 0 1 8.5 15.5ZM7 11.5h.01"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16V12l2-5h10l2 5v4M3 16h18v3H3zM7 19v1M17 19v1M5 12h14"/></symbol>
+      <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3ZM4 7.5 12 12l8-4.5M12 12v9"/></symbol>
+      <symbol id="i-bolt"viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1ZM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="i-kitchen" viewBox="0 0 24 24"><path d="M4 11h16M5 11v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7M2 11h2M20 11h2M9 7c0-1 1-1.5 1-2.5M14 7c0-1 1-1.5 1-2.5"/></symbol>
+      <symbol id="i-fridge" viewBox="0 0 24 24"><path d="M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1ZM6 9h12M9 5v2M9 12v3"/></symbol>
+      <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 21v-6M12 15a5 5 0 0 0 5-5 5 5 0 0 0-10 0 5 5 0 0 0 5 5ZM9 13.5 12 16l3-2.5M4 21h16"/></symbol>
+      <symbol id="i-door" viewBox="0 0 24 24"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M3 21h18M14 12h1"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19l-4 1ZM9 10h.01M12 10h.01M15 10h.01"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12ZM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="#top">
+        <img class="brand__mark" src="images/logo-mark.svg" alt="" width="36" height="36">
+        <span data-business-name>Hoy Rooms</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#rooms" data-i18n="nav.rooms">Rooms</a>
+        <a href="#included" data-i18n="nav.included">What's included</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="#book" data-i18n="nav.book">How to book</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language / Luqadda">
+        <button type="button" data-lang-option="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang-option="so" aria-pressed="false">SO</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero__pattern" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow" data-i18n="hero.eyebrow">Jigjiga · Somali Region, Ethiopia</p>
+          <h1 data-i18n="hero.title">Private, furnished rooms for rent in Jigjiga</h1>
+          <p class="lead" data-i18n="hero.lead">Clean, quiet rooms, each with its own door. Bring your bags — the furniture is already there.</p>
+          <div class="actions">
+            <a class="btn btn--whatsapp btn--lg" data-whatsapp href="#contact" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg>
+              <span data-i18n="cta.whatsapp">Message on WhatsApp</span>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="#rooms">
+              <span data-i18n="cta.seeRooms">See the rooms</span>
+            </a>
+          </div>
+          <ul class="hero__points">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-bolt"></use></svg><span data-i18n="hero.fact4">Water &amp; electricity included</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-door"></use></svg><span data-i18n="hero.fact2">Own doors</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-bed"></use></svg><span data-i18n="hero.fact1">Furnished</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__media">
+          <div class="mosaic" id="hero-mosaic"><!-- filled by js/sections.js --></div>
+          <aside class="price-card">
+            <p class="price-card__from" data-i18n="hero.from">From</p>
+            <p class="price-card__price"><span data-min-price>$150</span><span data-i18n="perMonth">/ month</span></p>
+            <p class="price-card__status"><i aria-hidden="true"></i><span id="hero-availability">2 of 3 available now</span></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rooms">
+      <div class="container">
+        <header class="section__head reveal">
+          <h2 data-i18n="rooms.title">Choose your space</h2>
+          <p data-i18n="rooms.lead">Three packages. Every room comes furnished, with access to shared kitchens and an open space to relax.</p>
+        </header>
+        <div class="cards reveal" id="packages"><!-- filled by js/cards.js --></div>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="included">
+      <div class="pattern-band" aria-hidden="true"></div>
+      <div class="container">
+        <header class="section__head reveal">
+          <h2 data-i18n="included.title">Furnished and ready to live in</h2>
+          <p data-i18n="included.lead">Move in with just your bags — everything else is here.</p>
+        </header>
+        <div class="included reveal">
+          <div class="included__group">
+            <h3 data-i18n="included.groupBedroom">In every bedroom</h3>
+            <ul class="icon-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-bed"></use></svg><span data-i18n="included.bed">Bed</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-cabinet"></use></svg><span data-i18n="included.cabinet">Cabinet</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-wardrobe"></use></svg><span data-i18n="included.wardrobe">Wardrobe</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-mirror"></use></svg><span data-i18n="included.mirror">Mirror</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-fridge"></use></svg><span data-i18n="included.fridge">Fridge</span></li>
+            </ul>
+          </div>
+          <div class="included__group">
+            <h3><span data-i18n="included.groupLiving">In the living room</span> <small data-i18n="included.livingNote">Two- and Three-Bedroom</small></h3>
+            <ul class="icon-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-sofa"></use></svg><span data-i18n="included.couch">Couch</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-tv"></use></svg><span data-i18n="included.tv">TV</span></li>
+            </ul>
+          </div>
+          <div class="included__group">
+            <h3 data-i18n="included.groupShared">Shared by everyone</h3>
+            <ul class="icon-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-kitchen"></use></svg><span data-i18n="included.kitchen">Shared kitchens</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-tree"></use></svg><span data-i18n="included.outdoor">Open space to relax</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-car"></use></svg><span data-i18n="included.parking">Parking</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <ul class="money reveal">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-bolt"></use></svg><div><h3 data-i18n="money.bills.title">Bills included</h3><p data-i18n="money.bills.text">Water and electricity are part of the rent.</p></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg><div><h3 data-i18n="money.deposit.title">10,000 birr deposit</h3><p data-i18n="money.deposit.text">Paid when you move in, returned when you move out (minus any damage repairs).</p></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-cash"></use></svg><div><h3 data-i18n="money.pay.title">Pay your way</h3><p data-i18n="money.pay.text">Cash, e-Birr or bank transfer — in US dollars or birr.</p></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg><div><h3 data-i18n="money.stay.title">1 month minimum</h3><p data-i18n="money.stay.text">Rent is paid monthly.</p></div></li>
+        </ul>
+      </div>
+      <div class="pattern-band pattern-band--bottom" aria-hidden="true"></div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container faq">
+        <header class="section__head reveal">
+          <h2 data-i18n="faq.title">Questions renters ask</h2>
+        </header>
+        <div class="faq__list reveal" id="faq-list"><!-- filled by js/sections.js --></div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="book">
+      <div class="container">
+        <header class="section__head reveal">
+          <h2 data-i18n="book.title">How to book</h2>
+        </header>
+        <ol class="steps reveal">
+          <li><h3 data-i18n="book.s1.title">Pick a package</h3><p data-i18n="book.s1.text">One room, two-bedroom or three-bedroom.</p></li>
+          <li><h3 data-i18n="book.s2.title">Message or call</h3><p data-i18n="book.s2.text">Ask if it's free, and arrange a time to see it.</p></li>
+          <li><h3 data-i18n="book.s3.title">Move in</h3><p data-i18n="book.s3.text">Pay the deposit and rent, then get your keys.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- "Meet your host" and reviews: hidden until SITE_CONFIG.host / reviews are filled in -->
+    <section class="section" id="trust" hidden>
+      <div class="container reveal" id="trust-content"></div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container contact__inner reveal">
+        <div>
+          <h2 data-i18n="contact.title">Ask about a room</h2>
+          <p class="lead" data-i18n="contact.lead">The quickest way is WhatsApp. You can also call.</p>
+          <div class="actions">
+            <a class="btn btn--whatsapp" data-whatsapp href="#contact" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg>
+              <span data-i18n="cta.whatsapp">Message on WhatsApp</span>
+            </a>
+            <a class="btn btn--light" data-call href="#contact">
+              <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>
+              <span data-i18n="cta.call">Call</span>
+            </a>
+          </div>
+        </div>
+        <dl class="contact__details">
+          <div>
+            <dt><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg><span data-i18n="contact.phone">Phone</span></dt>
+            <dd><a data-call data-phone-display href="#contact">+251 96 686 9416</a></dd>
+          </div>
+          <div>
+            <dt><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg><span data-i18n="contact.location">Location</span></dt>
+            <dd><a data-location data-directions href="#contact" target="_blank" rel="noopener">Jigjiga, Ethiopia</a></dd>
+          </div>
+        </dl>
+      </div>
+      <div class="container">
+        <div class="map">
+          <iframe data-map title="Location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <a class="btn btn--light map__btn" data-directions href="#contact" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>
+          <span data-i18n="contact.directions">Get directions</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span data-year>2026</span> <span data-business-name>Hoy Rooms</span></p>
+      <p data-i18n="footer.tagline">Furnished rooms for rent · Jigjiga</p>
+    </div>
+  </footer>
+
+  <!-- Always-visible contact bar on phones -->
+  <div class="mobile-bar">
+    <a class="btn btn--whatsapp" data-whatsapp href="#contact" target="_blank" rel="noopener">
+      <svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg><span>WhatsApp</span>
+    </a>
+    <a class="btn btn--ghost" data-call href="#contact">
+      <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg><span data-i18n="cta.call">Call</span>
+    </a>
+  </div>
+
+  <!-- Full-screen photo viewer (js/gallery.js) -->
+  <dialog class="lightbox" id="lightbox" data-i18n-label="lightbox.label" aria-label="Photos">
+    <button type="button" class="lightbox__btn lightbox__close" data-lightbox-close data-i18n-label="lightbox.close" aria-label="Close">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+    </button>
+    <figure class="lightbox__figure">
+      <img id="lightbox-img" alt="">
+      <figcaption><span id="lightbox-caption"></span><span id="lightbox-counter"></span></figcaption>
+    </figure>
+    <button type="button" class="lightbox__btn lightbox__nav lightbox__nav--prev" data-lightbox-step="-1" data-i18n-label="lightbox.prev" aria-label="Previous photo">
+      <svg class="icon" aria-hidden="true"><use href="#i-left"></use></svg>
+    </button>
+    <button type="button" class="lightbox__btn lightbox__nav lightbox__nav--next" data-lightbox-step="1" data-i18n-label="lightbox.next" aria-label="Next photo">
+      <svg class="icon" aria-hidden="true"><use href="#i-right"></use></svg>
+    </button>
+  </dialog>
+
+  <!-- "View in 3D" window (js/model3d.js) -->
+  <dialog class="model3d" id="model3d" aria-labelledby="model3d-title">
+    <div class="model3d__panel">
+      <header class="model3d__head">
+        <h2 id="model3d-title">3D</h2>
+        <button type="button" class="model3d__mode" id="model3d-mode" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-walk"></use></svg>
+          <span id="model3d-mode-label">Walk inside</span>
+        </button>
+        <button type="button" class="model3d__close" data-model3d-close data-i18n-label="lightbox.close" aria-label="Close">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </header>
+      <div class="model3d__stage" id="model3d-stage">
+        <p class="model3d__status" id="model3d-status" role="status" hidden></p>
+      </div>
+      <footer class="model3d__foot">
+        <span id="model3d-hint">Drag to turn · Pinch or scroll to zoom</span>
+        <span data-i18n="model.note">Illustration — layout and sizes are approximate.</span>
+      </footer>
+    </div>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/sections.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/model3d.js"></script>
+  <script src="js/reveal.js"></script>
+</body>
+</html>

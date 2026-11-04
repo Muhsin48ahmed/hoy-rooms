@@ -1,0 +1,78 @@
+# Hoy Rooms — Jigjiga room rentals website
+
+A static site: plain HTML, CSS and JavaScript. No build step, no server code.
+
+## Everyday changes
+
+Everything lives in `js/config.js`:
+
+- **Which rooms are free:** set each package's `availability` to `"available"`, `"taken"`,
+  or the date it becomes free, e.g. `"2026-12-01"` (shows "Free from 1 December").
+  Taken rooms get an "Ask when it's free" WhatsApp button instead.
+- `phone` and `whatsapp`: country code + number, digits only (e.g. `251912345678`)
+- `location` and `mapCoords`: the address text and the map pin
+- Prices, icon chips (`chips`), the full feature list and photos per package in `PACKAGES`
+- `heroPhotos`: the three photos in the mosaic at the top of the page
+- `host` and `reviews`: "Meet your host" and tenant quotes. The section stays hidden until these
+  are filled in — only ever with her real photo, words and genuine tenant quotes.
+
+All text (English and Somali), including the FAQ, is in `js/content.js`.
+
+## After going live
+
+The WhatsApp/Facebook link preview needs the full web address. In `index.html`, change
+`images/og-preview.jpg` in the `og:image` and `twitter:image` tags to e.g.
+`https://hoyrooms.com/images/og-preview.jpg`.
+
+## Photos
+
+Room photos live in `images/rooms/` as `<name>-sm.webp` (cards) and `<name>-lg.webp` (full-screen viewer).
+List them in a package's `photos` in `js/config.js` and add an `photo.<name>` caption in both languages in `js/content.js`.
+A package with no photos shows `cover3d` instead: a still picture of its 3D model
+(`images/rooms/two-3d.webp`, `three-3d.webp`). Once real photos are added, the photos take over.
+
+`tools/enhance_photos.py` is the script used to crop, brighten, sharpen and compress the originals (it also strips GPS data).
+
+## Logo and link preview
+
+`images/logo-mark.svg` is the logo. `tools/make_brand_images.py` redraws the PNG icons and
+`images/og-preview.jpg` (the picture shown when the link is shared):
+
+```bash
+python3 tools/make_brand_images.py .
+```
+
+## 3D models
+
+"View in 3D" opens a dollhouse model of each package, seen from above. "Walk inside" switches to
+eye level: walls go full height with ceilings and room lights, and you walk in from the front door
+(drag to look around; arrow buttons, arrow/WASD keys, or tap the floor to walk; walls stop you).
+
+- `js/3d/layouts.js` — room layouts and furniture positions (metres, approximate)
+- `js/3d/furniture.js` — furniture shapes and colours
+- `js/3d/build.js` — turns a layout into walls, doors, floors, ceilings and labels
+- `js/3d/walk.js` — walking controls
+- `js/3d/viewer.js` — the scene, camera and switching between the two views
+
+The 3D library (three.js) is only downloaded when someone opens a model.
+3D needs the site to be served (it does not work when `index.html` is opened by double-clicking).
+
+## Flyer
+
+`flyer.html` is a printable A4 flyer in English and Somali. Open it in a browser and press
+"Print / Save as PDF". The QR code opens a WhatsApp chat with the number in `js/config.js`.
+
+## Preview
+
+```bash
+python3 tools/serve.py
+```
+
+(`tools/serve.py` tells browsers to always check for newer files, so changes show up on a normal
+reload. Plain `python3 -m http.server` doesn't, and Safari then keeps showing old styles.)
+
+then open http://localhost:8000 (and http://localhost:8000/flyer.html).
+
+## Hosting
+
+Upload the whole folder to any static host (Netlify, Cloudflare Pages, GitHub Pages).

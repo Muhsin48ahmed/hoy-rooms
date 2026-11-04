@@ -1,0 +1,85 @@
+:root {
+  --sand: #f7f1e7;
+  --sand-deep: #efe5d4;
+  --paper: #fffdf9;
+  --ink: #1d2626;
+  --ink-soft: #55605e;
+  --line: #e2d6c2;
+  --teal: #1f3d3a;
+  --clay: #c0643b;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+}
+
+@page { size: A4; margin: 0; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #d9d4cb; font-family: var(--font-body); color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+p, h1 { margin: 0; }
+.so { font-weight: 500; color: var(--ink-soft); }
+
+.toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem 1.25rem;
+  padding: 14px 16px; background: var(--teal); color: var(--sand); font-size: 0.9rem;
+}
+.toolbar button {
+  min-height: 44px; padding: 0 1.2rem; border: 0; border-radius: 999px;
+  background: var(--clay); color: #fff; font: 700 0.95rem var(--font-body); cursor: pointer;
+}
+
+.sheet {
+  width: 210mm; height: 297mm; margin: 24px auto; padding: 14mm 14mm 12mm;
+  display: flex; flex-direction: column; gap: 6mm;
+  background: var(--sand); box-shadow: 0 10px 40px rgb(0 0 0 / 18%); overflow: hidden;
+}
+
+.head { display: flex; align-items: center; gap: 4mm; }
+.head img { width: 18mm; height: 18mm; }
+.brand { font-family: var(--font-display); font-weight: 650; font-size: 30pt; line-height: 1; }
+.place { color: var(--clay); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 10pt; margin-top: 1.5mm; }
+
+h1 { display: grid; gap: 1mm; font-family: var(--font-display); font-weight: 650; font-size: 30pt; line-height: 1.1; }
+h1 .so { font-family: var(--font-display); font-size: 20pt; font-weight: 500; }
+
+.photo { flex: 1; min-height: 0; border-radius: 6mm; overflow: hidden; }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; display: block; }
+
+.perks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5mm; }
+.perks li {
+  display: grid; gap: 0.5mm; padding: 3mm 3.5mm; border-radius: 3mm;
+  background: var(--paper); border: 0.3mm solid var(--line); font-size: 10.5pt;
+}
+.perks span { color: var(--ink-soft); font-size: 9pt; }
+
+.bottom { display: grid; grid-template-columns: 1.15fr 1fr; gap: 6mm; align-items: stretch; }
+
+.prices { width: 100%; border-collapse: collapse; background: var(--paper); border-radius: 4mm; overflow: hidden; font-size: 11pt; }
+.prices caption { text-align: left; font-weight: 700; padding: 0 0 2mm; font-size: 10.5pt; }
+.prices th, .prices td { padding: 2.6mm 4mm; border-bottom: 0.3mm solid var(--line); text-align: left; }
+.prices th { font-weight: 600; }
+.prices td { text-align: right; font-family: var(--font-display); font-weight: 650; font-size: 15pt; white-space: nowrap; }
+.prices tfoot th, .prices tfoot td { background: #f4dccd; border-bottom: 0; }
+.prices tfoot td { font-size: 12pt; }
+
+.contact {
+  display: grid; justify-items: center; align-content: center; gap: 2.5mm; text-align: center;
+  padding: 5mm; border-radius: 4mm; background: var(--teal); color: var(--sand);
+}
+.contact .so { color: rgb(247 241 231 / 75%); }
+.qr { width: 38mm; height: 38mm; padding: 2.5mm; background: #fff; border-radius: 2mm; }
+.qr svg { width: 100%; height: 100%; display: block; }
+.qr--fallback { width: auto; height: auto; font-size: 8pt; word-break: break-all; color: var(--ink); }
+.scan { font-size: 9.5pt; font-weight: 700; line-height: 1.35; }
+.scan .so { font-weight: 500; font-size: 8.5pt; }
+.phone { font-family: var(--font-display); font-weight: 650; font-size: 22pt; letter-spacing: 0.02em; }
+
+/* On a phone screen, scale the A4 sheet down to fit instead of scrolling sideways */
+@media screen and (max-width: 840px) {
+  .sheet { zoom: 0.45; margin: 12px auto; }
+}
+
+@media print {
+  body { background: none; }
+  .toolbar { display: none; }
+  .sheet { margin: 0; box-shadow: none; }
+}
