@@ -18,11 +18,13 @@ Everything lives in `js/config.js`:
 
 All text (English and Somali), including the FAQ, is in `js/content.js`.
 
-## After going live
+## Live site
 
-The WhatsApp/Facebook link preview needs the full web address. In `index.html`, change
-`images/og-preview.jpg` in the `og:image` and `twitter:image` tags to e.g.
-`https://hoyrooms.com/images/og-preview.jpg`.
+Hosted on GitHub Pages: https://muhsin48ahmed.github.io/hoy-rooms/ (repo: https://github.com/Muhsin48ahmed/hoy-rooms).
+Every push to `main` republishes it within a minute or two.
+
+The WhatsApp/Facebook link preview uses full addresses in `index.html` (`og:url`, `og:image`,
+`twitter:image`). If the site moves to its own domain, update those three.
 
 ## Photos
 
