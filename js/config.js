@@ -8,14 +8,6 @@ const SITE_CONFIG = Object.freeze({
   mapCoords: Object.freeze({ lat: 9.340519, lng: 42.8160837 }),
   depositBirr: 10000,
 
-  // The photo mosaic at the top of the page: the first photo is shown large (with an arched top).
-  // `gallery` is a package id or a key of GALLERIES; tapping a photo opens that gallery.
-  heroPhotos: Object.freeze([
-    { gallery: "compound", photo: "compound-1" },
-    { gallery: "single", photo: "single-1" },
-    { gallery: "compound", photo: "compound-3" },
-  ]),
-
   // "Meet your host" and tenant reviews stay hidden until these are filled in with real content.
   // host: { name: "…", photo: "images/host.webp", text: { en: "…", so: "…" } }
   host: null,

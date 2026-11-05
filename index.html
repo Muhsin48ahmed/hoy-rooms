@@ -97,7 +97,12 @@
 
   <main id="top">
     <section class="hero">
-      <div class="hero__pattern" aria-hidden="true"></div>
+      <picture class="hero__photo">
+        <source media="(min-width: 760px)" sizes="100vw"
+                srcset="images/rooms/compound-6-wide-sm.webp 1100w, images/rooms/compound-6-wide.webp 2000w">
+        <img src="images/rooms/compound-6-lg.webp" alt="The courtyard on a sunny day"
+             data-i18n-alt="photo.compound-6" fetchpriority="high">
+      </picture>
       <div class="container hero__inner">
         <div class="hero__copy">
           <p class="eyebrow" data-i18n="hero.eyebrow">Jigjiga · Somali Region, Ethiopia</p>
@@ -108,7 +113,7 @@
               <svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg>
               <span data-i18n="cta.whatsapp">Message on WhatsApp</span>
             </a>
-            <a class="btn btn--ghost btn--lg" href="#rooms">
+            <a class="btn btn--light btn--lg" href="#rooms">
               <span data-i18n="cta.seeRooms">See the rooms</span>
             </a>
           </div>
@@ -118,15 +123,11 @@
             <li><svg class="icon" aria-hidden="true"><use href="#i-bed"></use></svg><span data-i18n="hero.fact1">Furnished</span></li>
           </ul>
         </div>
-
-        <div class="hero__media">
-          <div class="mosaic" id="hero-mosaic"><!-- filled by js/sections.js --></div>
-          <aside class="price-card">
-            <p class="price-card__from" data-i18n="hero.from">From</p>
-            <p class="price-card__price"><span data-min-price>$150</span><span data-i18n="perMonth">/ month</span></p>
-            <p class="price-card__status"><i aria-hidden="true"></i><span id="hero-availability">2 of 3 available now</span></p>
-          </aside>
-        </div>
+        <aside class="price-card">
+          <p class="price-card__from" data-i18n="hero.from">From</p>
+          <p class="price-card__price"><span data-min-price>$150</span><span data-i18n="perMonth">/ month</span></p>
+          <p class="price-card__status"><i aria-hidden="true"></i><span id="hero-availability">2 of 3 available now</span></p>
+        </aside>
       </div>
     </section>
 
@@ -146,7 +147,45 @@
           <h2 data-i18n="compound.title">Around the house</h2>
           <p data-i18n="compound.lead">A tiled courtyard with shaded verandas and plants, inside a villa you open with your own key.</p>
         </header>
-        <div class="compound reveal" id="compound-photos"><!-- filled by js/sections.js --></div>
+        <div class="story">
+          <article class="story__row reveal">
+            <button type="button" class="story__photo" data-gallery="compound" data-index="0">
+              <img src="images/rooms/compound-1-lg.webp" alt="" data-i18n-alt="photo.compound-1" loading="lazy" width="1200" height="1500">
+            </button>
+            <div class="story__text">
+              <p class="story__num">01</p>
+              <h3 data-i18n="story.courtyard.title"></h3>
+              <p data-i18n="story.courtyard.text"></p>
+            </div>
+          </article>
+          <article class="story__row reveal">
+            <button type="button" class="story__photo" data-gallery="compound" data-index="1">
+              <img src="images/rooms/compound-2-lg.webp" alt="" data-i18n-alt="photo.compound-2" loading="lazy" width="1200" height="1500">
+            </button>
+            <div class="story__text">
+              <p class="story__num">02</p>
+              <h3 data-i18n="story.veranda.title"></h3>
+              <p data-i18n="story.veranda.text"></p>
+            </div>
+          </article>
+          <article class="story__row reveal">
+            <button type="button" class="story__photo" data-gallery="compound" data-index="3">
+              <img src="images/rooms/compound-4-lg.webp" alt="" data-i18n-alt="photo.compound-4" loading="lazy" width="1200" height="1500">
+            </button>
+            <div class="story__text">
+              <p class="story__num">03</p>
+              <h3 data-i18n="story.door.title"></h3>
+              <p data-i18n="story.door.text"></p>
+            </div>
+          </article>
+        </div>
+        <div class="strip reveal">
+          <div class="strip__thumbs" id="compound-photos"><!-- filled by js/sections.js --></div>
+          <button type="button" class="btn btn--ghost" data-gallery="compound" data-index="0">
+            <svg class="icon" aria-hidden="true"><use href="#i-camera"></use></svg>
+            <span id="compound-view-all">View all photos</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -201,6 +240,18 @@
           <h2 data-i18n="faq.title">Questions renters ask</h2>
         </header>
         <div class="faq__list reveal" id="faq-list"><!-- filled by js/sections.js --></div>
+      </div>
+    </section>
+
+    <section class="photo-band">
+      <img class="photo-band__img" src="images/rooms/compound-1-wide.webp" alt="" data-i18n-alt="photo.compound-1" loading="lazy">
+      <div class="container photo-band__inner reveal">
+        <h2 data-i18n="band.title">Quiet, private and ready for you.</h2>
+        <p data-i18n="band.text">Message us to arrange a visit.</p>
+        <a class="btn btn--whatsapp btn--lg" data-whatsapp href="#contact" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg>
+          <span data-i18n="cta.whatsapp">Message on WhatsApp</span>
+        </a>
       </div>
     </section>
 

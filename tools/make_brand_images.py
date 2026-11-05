@@ -43,7 +43,7 @@ def make_og(site):
     W, H = OG_SIZE
     photo_w = 560
     og = Image.new("RGB", OG_SIZE, TEAL)
-    photo = Image.open(os.path.join(site, "images/rooms/single-1-lg.webp")).convert("RGB")
+    photo = Image.open(os.path.join(site, "images/rooms/compound-6-lg.webp")).convert("RGB")
     og.paste(cover_crop(photo, photo_w, H), (W - photo_w, 0))
     # soft fade from the teal panel into the photo
     fade = Image.new("L", (90, H))

@@ -12,7 +12,6 @@ Everything lives in `js/config.js`:
 - `phone` and `whatsapp`: country code + number, digits only (e.g. `251912345678`)
 - `location` and `mapCoords`: the address text and the map pin
 - Prices, icon chips (`chips`), the full feature list and photos per package in `PACKAGES`
-- `heroPhotos`: the three photos in the mosaic at the top of the page
 - `host` and `reviews`: "Meet your host" and tenant quotes. The section stays hidden until these
   are filled in — only ever with her real photo, words and genuine tenant quotes.
 
@@ -34,7 +33,8 @@ A package with no photos shows `cover3d` instead: a still picture of its 3D mode
 (`images/rooms/two-3d.webp`, `three-3d.webp`). Once real photos are added, the photos take over.
 
 Photos that aren't of one rental (the compound, in "Around the house") are listed in `GALLERIES` in
-`js/config.js`. `heroPhotos` there picks the three photos at the top of the page.
+`js/config.js`. The full-width photos at the top of the page and in the photo band are `*-wide.webp`
+versions, set directly in `index.html`.
 
 `tools/enhance_photos.py` crops, colour-corrects, sharpens and compresses the originals, and strips
 GPS data. Convert the HEIC originals to JPEG first (e.g. with `sips`), then:
@@ -43,7 +43,10 @@ GPS data. Convert the HEIC originals to JPEG first (e.g. with `sips`), then:
 python3 tools/enhance_photos.py compound <folder of originals> images/rooms
 ```
 
-Photo sets, crops and the indoor/outdoor editing profiles are listed at the top of the script.
+Photo sets, crops, wide versions and retouches are listed at the top of the script. The edit
+removes power lines from open sky (the phone mast is deliberately kept) and paints out printed text
+such as a stranger's phone number on a water tank. The `single` set re-grades the room photos already
+on the site, so run it only once; with the original room photos, use the `indoor` profile instead.
 
 ## Logo and link preview
 

@@ -48,6 +48,7 @@
   const applyStaticText = (lang) => {
     fill("[data-i18n]", (el) => (el.textContent = t(lang, el.dataset.i18n, commonVars())));
     fill("[data-i18n-label]", (el) => el.setAttribute("aria-label", t(lang, el.dataset.i18nLabel)));
+    fill("[data-i18n-alt]", (el) => (el.alt = t(lang, el.dataset.i18nAlt)));
   };
 
   const applyContactLinks = (lang) => {
@@ -73,9 +74,11 @@
     document.title = `${SITE_CONFIG.businessName} · ${t(lang, "meta.title")}`;
     applyStaticText(lang);
     applyContactLinks(lang);
-    document.getElementById("hero-mosaic").innerHTML = Sections.renderHeroMosaic(lang);
     document.getElementById("hero-availability").textContent = Sections.availabilityText(lang);
-    document.getElementById("compound-photos").innerHTML = Sections.renderCompound(lang);
+    document.getElementById("compound-photos").innerHTML = Sections.renderCompoundStrip(lang);
+    document.getElementById("compound-view-all").textContent = t(lang, "compound.viewAll", {
+      count: galleryPhotos("compound").length,
+    });
     document.getElementById("packages").innerHTML = Cards.render(lang);
     document.getElementById("faq-list").innerHTML = Sections.renderFaq(lang);
     const trust = Sections.renderTrust(lang);
