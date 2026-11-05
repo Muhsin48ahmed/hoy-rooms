@@ -75,6 +75,7 @@
     applyContactLinks(lang);
     document.getElementById("hero-mosaic").innerHTML = Sections.renderHeroMosaic(lang);
     document.getElementById("hero-availability").textContent = Sections.availabilityText(lang);
+    document.getElementById("compound-photos").innerHTML = Sections.renderCompound(lang);
     document.getElementById("packages").innerHTML = Cards.render(lang);
     document.getElementById("faq-list").innerHTML = Sections.renderFaq(lang);
     const trust = Sections.renderTrust(lang);

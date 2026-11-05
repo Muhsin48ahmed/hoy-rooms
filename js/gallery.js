@@ -1,4 +1,5 @@
-// Full-screen photo viewer. Opens from any element with data-gallery="<package id>" data-index="<n>".
+// Full-screen photo viewer. Opens from any element with data-gallery="<gallery id>" data-index="<n>",
+// where the id is a rental package or a key of GALLERIES (see js/config.js).
 (function () {
   "use strict";
 
@@ -30,10 +31,10 @@
     new Image().src = photoUrl(state.photos[(wrapped + 1) % count], "lg");
   };
 
-  const open = (packageId, index) => {
-    const pkg = PACKAGES.find((p) => p.id === packageId);
-    if (!pkg?.photos?.length) return;
-    state = Object.freeze({ photos: pkg.photos, index });
+  const open = (galleryId, index) => {
+    const photos = galleryPhotos(galleryId);
+    if (!photos.length) return;
+    state = Object.freeze({ photos, index });
     show(index);
     dialog.showModal();
   };

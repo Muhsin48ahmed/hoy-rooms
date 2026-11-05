@@ -4,20 +4,35 @@ const Sections = (() => {
 
   const { t, icon, escapeHtml, statusOf, commonVars } = UI;
 
-  // --- Hero mosaic: real photos, each opening the photo viewer at that picture ---
-  const renderHeroMosaic = (lang) => {
-    const { packageId, photos } = SITE_CONFIG.heroPhotos;
-    const pkg = PACKAGES.find((p) => p.id === packageId);
-    if (!pkg) return "";
-    return photos
-      .filter((photo) => pkg.photos.includes(photo))
-      .map(
-        (photo, i) => `
-        <button type="button" class="mosaic__item mosaic__item--${i + 1}" data-gallery="${pkg.id}" data-index="${pkg.photos.indexOf(photo)}">
-          <img src="${photoUrl(photo, i === 0 ? "lg" : "sm")}" alt="${escapeHtml(t(lang, `photo.${photo}`))}"
-               ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>
-        </button>`
+  const COMPOUND_PREVIEW_COUNT = 5; // one large + four small fills the grid exactly
+
+  // A photo button that opens the viewer at that picture of its gallery.
+  const photoButton = (lang, galleryId, photo, { className, size, eager = false, overlay = "" }) => `
+    <button type="button" class="${className}" data-gallery="${galleryId}" data-index="${galleryPhotos(galleryId).indexOf(photo)}">
+      <img src="${photoUrl(photo, size)}" alt="${escapeHtml(t(lang, `photo.${photo}`))}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>
+      ${overlay}
+    </button>`;
+
+  // --- Hero mosaic: real photos of the compound and rooms ---
+  const renderHeroMosaic = (lang) =>
+    SITE_CONFIG.heroPhotos
+      .filter(({ gallery, photo }) => galleryPhotos(gallery).includes(photo))
+      .map(({ gallery, photo }, i) =>
+        photoButton(lang, gallery, photo, { className: `mosaic__item mosaic__item--${i + 1}`, size: i === 0 ? "lg" : "sm", eager: i === 0 })
       )
+      .join("");
+
+  // --- "Around the house": the compound gallery; the last tile shows how many more there are ---
+  const renderCompound = (lang) => {
+    const photos = galleryPhotos("compound");
+    const hidden = photos.length - COMPOUND_PREVIEW_COUNT;
+    return photos
+      .slice(0, COMPOUND_PREVIEW_COUNT)
+      .map((photo, i) => {
+        const isLast = i === COMPOUND_PREVIEW_COUNT - 1;
+        const overlay = isLast && hidden > 0 ? `<span class="gallery__more">+${hidden}</span>` : "";
+        return photoButton(lang, "compound", photo, { className: "compound__item", size: i === 0 ? "lg" : "sm", overlay });
+      })
       .join("");
   };
 
@@ -76,6 +91,7 @@ const Sections = (() => {
 
   return Object.freeze({
     renderHeroMosaic,
+    renderCompound,
     availabilityText,
     renderFaq: (lang) => FAQ_ITEMS.map((item) => renderFaqItem(lang, item)).join(""),
     renderTrust,

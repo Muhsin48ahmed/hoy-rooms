@@ -33,7 +33,17 @@ List them in a package's `photos` in `js/config.js` and add an `photo.<name>` ca
 A package with no photos shows `cover3d` instead: a still picture of its 3D model
 (`images/rooms/two-3d.webp`, `three-3d.webp`). Once real photos are added, the photos take over.
 
-`tools/enhance_photos.py` is the script used to crop, brighten, sharpen and compress the originals (it also strips GPS data).
+Photos that aren't of one rental (the compound, in "Around the house") are listed in `GALLERIES` in
+`js/config.js`. `heroPhotos` there picks the three photos at the top of the page.
+
+`tools/enhance_photos.py` crops, colour-corrects, sharpens and compresses the originals, and strips
+GPS data. Convert the HEIC originals to JPEG first (e.g. with `sips`), then:
+
+```bash
+python3 tools/enhance_photos.py compound <folder of originals> images/rooms
+```
+
+Photo sets, crops and the indoor/outdoor editing profiles are listed at the top of the script.
 
 ## Logo and link preview
 
