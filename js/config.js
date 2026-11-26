@@ -42,7 +42,7 @@ const PACKAGES = Object.freeze([
   {
     id: "three",
     priceUsd: 360,
-    availability: "available",
+    availability: "taken", // both units occupied
     units: ["three-a", "three-b"], // two units with the same layout, each with its own photos
     chips: ["units", "bedroom2", "washroom", "living", "hotwater", "fridge", "doors"],
     features: ["three.f1", "three.hotwater", "three.f2", "three.fridge", "three.f3", "three.f4"],
