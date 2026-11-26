@@ -1,4 +1,5 @@
-// The three rental cards: photos (or a 3D picture), icon chips, price, details and buttons.
+// The rental cards: photos (or a 3D picture), icon chips, price, details and buttons.
+// A package with `units` shows a gallery per unit and a "Unit 1 / Unit 2" switch.
 const Cards = (() => {
   "use strict";
 
@@ -7,13 +8,17 @@ const Cards = (() => {
   const GALLERY_PREVIEW_COUNT = 3; // cover + two side thumbnails
   const CHIP_ICONS = Object.freeze({
     bedroom1: "bed", bedroom2: "bed", living: "sofa", restroom: "bath", washroom: "bath",
-    hotwater: "drop", fridge: "fridge", door: "door", doors: "door", separate: "home",
+    hotwater: "drop", fridge: "fridge", door: "door", doors: "door", separate: "home", units: "home",
   });
 
+  // Which unit each multi-unit card is showing; survives re-rendering on a language switch.
+  let shownUnit = {};
+
   // Cover photo plus side thumbnails; each opens the full-screen viewer (js/gallery.js).
-  const renderGallery = (lang, pkg) => {
-    const count = pkg.photos.length;
-    const items = pkg.photos.slice(0, GALLERY_PREVIEW_COUNT).map((photo, index) => {
+  const renderGallery = (lang, galleryId, { hidden = false } = {}) => {
+    const photos = galleryPhotos(galleryId);
+    const count = photos.length;
+    const items = photos.slice(0, GALLERY_PREVIEW_COUNT).map((photo, index) => {
       const isLast = index === GALLERY_PREVIEW_COUNT - 1;
       const badge =
         index === 0
@@ -21,13 +26,40 @@ const Cards = (() => {
           : isLast && count > GALLERY_PREVIEW_COUNT
             ? `<span class="gallery__more">+${count - GALLERY_PREVIEW_COUNT}</span>`
             : "";
-      return `<button type="button" class="gallery__item" data-gallery="${pkg.id}" data-index="${index}">
+      return `<button type="button" class="gallery__item" data-gallery="${galleryId}" data-index="${index}">
           <img src="${photoUrl(photo, "sm")}" alt="${escapeHtml(t(lang, `photo.${photo}`))}" width="576" height="720" loading="lazy">
           ${badge}
         </button>`;
     });
-    return `<div class="gallery" role="group" aria-label="${escapeHtml(t(lang, "photos.open", { count }))}">${items.join("")}</div>`;
+    return `<div class="gallery" role="group" data-unit-gallery="${galleryId}" ${hidden ? "hidden" : ""}
+      aria-label="${escapeHtml(t(lang, "photos.open", { count }))}">${items.join("")}</div>`;
   };
+
+  // A rental offered as several identical-layout units: one gallery per unit, and a switch between them.
+  const renderUnits = (lang, pkg) => {
+    const current = shownUnit[pkg.id] ?? pkg.units[0];
+    const galleries = pkg.units.map((unit) => renderGallery(lang, unit, { hidden: unit !== current })).join("");
+    const tabs = pkg.units
+      .map(
+        (unit, i) => `<button type="button" class="unit-switch__btn" data-unit-switch="${pkg.id}" data-unit="${unit}"
+          aria-pressed="${unit === current}">${escapeHtml(t(lang, "unit.label", { n: i + 1 }))}</button>`
+      )
+      .join("");
+    return `${galleries}<div class="unit-switch" role="group" aria-label="${escapeHtml(t(lang, "unit.choose"))}">${tabs}</div>`;
+  };
+
+  const showUnit = (button) => {
+    const card = button.closest(".card");
+    const unit = button.dataset.unit;
+    shownUnit = { ...shownUnit, [button.dataset.unitSwitch]: unit };
+    card.querySelectorAll("[data-unit-gallery]").forEach((el) => (el.hidden = el.dataset.unitGallery !== unit));
+    card.querySelectorAll("[data-unit-switch]").forEach((el) => el.setAttribute("aria-pressed", String(el === button)));
+  };
+
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-unit-switch]");
+    if (button) showUnit(button);
+  });
 
   // Until a package has photos, a still of its 3D model stands in; tapping it opens the model.
   const render3dCover = (lang, pkg) => `
@@ -36,7 +68,10 @@ const Cards = (() => {
       <span class="media-tag">${icon("cube")}${escapeHtml(t(lang, "cover3d.tag"))}</span>
     </button>`;
 
-  const renderMedia = (lang, pkg) => (pkg.photos?.length ? renderGallery(lang, pkg) : render3dCover(lang, pkg));
+  const renderMedia = (lang, pkg) => {
+    if (pkg.units?.length) return renderUnits(lang, pkg);
+    return pkg.photos?.length ? renderGallery(lang, pkg.id) : render3dCover(lang, pkg);
+  };
 
   const renderStatus = (lang, status) => {
     const label =

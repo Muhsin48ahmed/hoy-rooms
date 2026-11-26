@@ -99,7 +99,7 @@
       ...PACKAGES.filter(
         (pkg) => !["available", "taken"].includes(pkg.availability) && !/^\d{4}-\d{2}-\d{2}$/.test(pkg.availability)
       ).map((pkg) => `PACKAGES "${pkg.id}" availability must be "available", "taken" or a date like "2026-12-01"`),
-      ...PACKAGES.filter((pkg) => !pkg.photos?.length && !pkg.cover3d).map(
+      ...PACKAGES.filter((pkg) => !pkg.photos?.length && !pkg.cover3d && !pkg.units?.length).map(
         (pkg) => `PACKAGES "${pkg.id}" needs photos or a cover3d image`
       ),
     ].filter(Boolean);

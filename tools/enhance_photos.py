@@ -38,6 +38,32 @@ PHOTO_SETS = {
             "single-7-lg.webp": ("single-7", None, (0, 0)),
         },
     },
+    # Three-Bedroom, unit 1 (grey velvet sofas) and unit 2 (traditional majlis seating)
+    "three-a": {
+        "profile": "indoor",
+        "photos": {
+            "IMG_1581.jpg": ("three-a-1", (0.0, 0.05, 1.0), (0, 0)),  # bedroom with washroom
+            "IMG_1577.jpg": ("three-a-2", (0.0, 0.05, 1.0), (0, 0)),  # sitting room
+            "IMG_1579.jpg": ("three-a-3", (0.0, 0.05, 1.0), (0, 0)),  # sitting room, TV
+            "IMG_1583.jpg": ("three-a-4", (0.0, 0.05, 1.0), (0, 0)),  # bedroom floor seating
+            "IMG_1586.jpg": ("three-a-5", (0.0, 0.05, 1.0), (0, 0)),  # washroom
+            "IMG_1571.jpg": ("three-a-6", (0.0, 0.05, 1.0), (0, 0)),  # guest room
+            "IMG_1573.jpg": ("three-a-7", (0.0, 0.05, 1.0), (0, 0)),  # guest room seating
+            "IMG_1575.jpg": ("three-a-8", (0.0, 0.05, 1.0), (0, 0)),  # own front door
+        },
+    },
+    "three-b": {
+        "profile": "indoor",
+        "photos": {
+            "IMG_1588.jpg": ("three-b-1", (0.0, 0.05, 1.0), (0, 0)),  # bedroom with washroom
+            "IMG_1593.jpg": ("three-b-2", (0.0, 0.05, 1.0), (0, 0)),  # majlis sitting room
+            "IMG_1595.jpg": ("three-b-3", (0.0, 0.05, 1.0), (0, 0)),  # sitting room, TV
+            "IMG_1589.jpg": ("three-b-4", (0.0, 0.05, 1.0), (0, 0)),  # bedroom corner
+            "IMG_1591.jpg": ("three-b-5", (0.0, 0.05, 1.0), (0, 0)),  # washroom
+            "IMG_1598.jpg": ("three-b-6", (0.0, 0.05, 1.0), (0, 0)),  # guest room
+            "IMG_1597.jpg": ("three-b-7", (0.0, 0.05, 1.0), (0, 0)),  # guest bed
+        },
+    },
     "compound": {
         "profile": "outdoor",
         "photos": {

@@ -29,6 +29,10 @@ The WhatsApp/Facebook link preview uses full addresses in `index.html` (`og:url`
 
 Room photos live in `images/rooms/` as `<name>-sm.webp` (cards) and `<name>-lg.webp` (full-screen viewer).
 List them in a package's `photos` in `js/config.js` and add an `photo.<name>` caption in both languages in `js/content.js`.
+The Three-Bedroom is offered as two units with the same layout. Their photos are the `three-a` and
+`three-b` entries in `GALLERIES`, listed in the package's `units`; the card gets a "Unit 1 / Unit 2"
+switch. To add a third unit, add its photos as `three-c` and list it in `units`.
+
 A package with no photos shows `cover3d` instead: a still picture of its 3D model
 (`images/rooms/two-3d.webp`, `three-3d.webp`). Once real photos are added, the photos take over.
 
